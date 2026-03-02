@@ -1,9 +1,14 @@
 """Application settings and configuration."""
 
 import os
-from dotenv import load_dotenv
 
-load_dotenv()
+# Only load .env locally (Streamlit Cloud uses secrets.toml)
+if not os.getenv("STREAMLIT_SERVER_HEADLESS"):
+    try:
+        from dotenv import load_dotenv
+        load_dotenv()
+    except ImportError:
+        pass
 
 # LLM Provider settings
 LLM_PROVIDER = os.getenv("LLM_PROVIDER", "gemini")  # gemini, groq, together, openrouter

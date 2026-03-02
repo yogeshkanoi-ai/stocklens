@@ -14,4 +14,6 @@ level = "info"
 
 [server]
 port = 8502
-headless = true
+headless = true# Increase timeout for Streamlit Cloud
+maxUploadSize = 200
+timeout = 600

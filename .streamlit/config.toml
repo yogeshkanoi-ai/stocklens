@@ -13,7 +13,7 @@ toolbarMode = "viewer"
 level = "info"
 
 [server]
-port = 8502
+port = 8501
 headless = true# Increase timeout for Streamlit Cloud
 maxUploadSize = 200
 timeout = 600
